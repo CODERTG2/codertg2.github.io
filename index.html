@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanmay Garg</title>
+    <style>
+        body {
+            background-color: #fcefcf;
+            color: #111111;
+            font-family: "Times New Roman", Times, Georgia, serif;
+            margin: 0;
+            padding: 36px 20px 60px;
+            line-height: 1.45;
+        }
+
+        main {
+            max-width: 860px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .pfp {
+            display: block;
+            width: 84px;
+            height: 84px;
+            margin: 0 auto 10px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid #111111;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 0 6px;
+            line-height: 1.15;
+        }
+
+        .tagline {
+            margin: 0 0 12px;
+            font-size: 1rem;
+        }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 18px;
+            font-size: 1rem;
+        }
+
+        a {
+            color: #0b4c8c;
+            text-decoration: underline;
+        }
+
+        a:visited {
+            color: #0b4c8c;
+        }
+
+        a:hover {
+            color: #07335e;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #111111;
+            margin: 20px auto 26px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0 auto;
+            font-size: 1rem;
+        }
+
+        th,
+        td {
+            border: 1px solid #111111;
+            padding: 9px 14px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        th {
+            font-weight: 700;
+        }
+
+        .domain-cell {
+            width: 165px;
+        }
+
+        .project-cell {
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <header>
+            <img class="pfp" src="pfp.png" alt="Tanmay Garg">
+            <h1>Tanmay Garg</h1>
+            <p class="tagline">B.S CS+Physics @ UIUC | Freelancing in AI, software, electronics, and robotics.</p>
+            <nav class="links" aria-label="Profile links">
+                <a href="mailto:garg27tanmay@gmail.com">Email</a>
+                <a href="https://github.com/codertg2" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/tanmay-garg-5305a8342" target="_blank"
+                    rel="noopener noreferrer">LinkedIn</a>
+            </nav>
+        </header>
+
+        <hr>
+
+        <section class="table-wrap" aria-label="Projects">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col" class="domain-cell">Project Domain</th>
+                        <th scope="col">Project</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="domain-cell" rowspan="2">AI</td>
+                        <td class="project-cell"><a href="https://github.com/CODERTG2/LegalAI" target="_blank"
+                                rel="noopener noreferrer">Veritas</a> - Civic &amp; legal Graph RAG engine with MCP and
+                            double-verification guardrails.</td>
+                    </tr>
+                    <tr>
+                        <td class="project-cell"><a href="https://github.com/CODERTG2/group-07" target="_blank"
+                                rel="noopener noreferrer">ReAct Agent Harness</a> - Modular Rust harness for local LLMs
+                            running a sandboxed Reason–Act–Observe loop.</td>
+                    </tr>
+                    <tr>
+                        <td class="domain-cell" rowspan="2">Robotics</td>
+                        <td class="project-cell"><a href="https://github.com/Chicago-Robotics-Alliance/2025_CRA_Commons"
+                                target="_blank" rel="noopener noreferrer">Robot Vision Localization</a> - PhotonVision
+                            &amp; Limelight AprilTag localization fused with swerve odometry for FRC.</td>
+                    </tr>
+                    <tr>
+                        <td class="project-cell"><a href="https://github.com/CODERTG2/AutoCAM" target="_blank"
+                                rel="noopener noreferrer">AutoCAM</a> - Fusion 360 Python script automating CNC milling
+                            setup, boring, and 2D contour toolpaths.</td>
+                    </tr>
+                    <tr>
+                        <td class="domain-cell" rowspan="2">Full-Stack</td>
+                        <td class="project-cell"><a href="https://dormdropouts.com" target="_blank"
+                                rel="noopener noreferrer">DormDropouts</a> - UIUC apartment search platform with
+                            interactive Leaflet map clustering and floor-plan filters.</td>
+                    </tr>
+                    <tr>
+                        <td class="project-cell"><a href="https://github.com/NCP-Stampede/northside-app" target="_blank"
+                                rel="noopener noreferrer">Stampede</a> - Play Store Flutter app and Flask/MongoDB
+                            scraper centralizing school updates from 15+ sources.</td>
+                    </tr>
+                    <tr>
+                        <td class="domain-cell">Embedding</td>
+                        <td class="project-cell"><a href="https://github.com/CODERTG2/cs4il-os" target="_blank"
+                                rel="noopener noreferrer">CS4IL OS</a> - C++ FreeRTOS OS for ESP32-S3 badges with
+                            e-paper display, Lua runtime, and voice AI.</td>
+                    </tr>
+                    <tr>
+                        <td class="domain-cell">Physics</td>
+                        <td class="project-cell"><a href="https://github.com/CODERTG2/fuel-projectile" target="_blank"
+                                rel="noopener noreferrer">Fuel Projectile Simulation</a> - 2nd-order ODE aerodynamics
+                            model integrated into FRC vision (+10% shooting accuracy).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+
+</html>
