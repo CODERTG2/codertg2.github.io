@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0e0d">
+    <meta name="description" content="Tanmay Garg. CS + Physics at UIUC. Freelancing in AI, software, electronics, and robotics. Explore the work.">
+    <title>Tanmay Garg · Coolified</title>
+    <link rel="stylesheet" href="view-transition.css">
+    <script src="view-transition.js"></script>
+    <link rel="stylesheet" href="cool.css">
+    <script src="cool.js" defer></script>
+</head>
+<body>
+    <div class="page-transition" aria-hidden="true"></div>
+    <a class="skip-link" href="#software">Skip to projects</a>
+    <div class="reading-progress" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <a class="wordmark" href="#top" aria-label="Tanmay Garg, back to top">tg<span aria-hidden="true">.</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="#software">Software</a>
+            <a href="#hardware">Hardware</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <a class="classic-link" href="index.html" data-view-switch><span aria-hidden="true">↙</span> Classic view</a>
+    </header>
+
+    <main>
+        <canvas class="type-morph" id="type-morph" aria-hidden="true"></canvas>
+        <section class="hero" id="top" aria-labelledby="hero-title">
+            <div class="hero-stage">
+                <div class="hero-grid" aria-hidden="true"></div>
+                <div class="hero-signal" aria-hidden="true">
+                    <div class="signal-frame">
+                        <canvas id="signal-canvas"></canvas>
+                        <div class="signal-fallback"></div>
+                    </div>
+                </div>
+                <div class="hero-content">
+                    <h1 id="hero-title"><span class="name-line"><span class="enter">Tanmay</span></span><span class="name-line"><span class="enter">Garg<span class="accent">.</span></span></span></h1>
+                    <div class="hero-bio enter"><p class="hero-degree">B.S. in CS + Physics <span>· UIUC</span></p><p class="hero-description">Freelancing in AI, software, electronics &amp; robotics.</p></div>
+                    <a class="button button-primary enter" href="#software">Explore the work <span aria-hidden="true">↘</span></a>
+                </div>
+                <div class="hero-bottom">
+                    <span class="hero-caption">Ideas into code. Code into the physical world.</span>
+                    <div class="social-links" aria-label="Profile links">
+                        <a href="mailto:garg27tanmay@gmail.com">Email <span aria-hidden="true">↗</span></a>
+                        <a href="https://github.com/codertg2" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                        <a href="https://www.linkedin.com/in/tanmay-garg-5305a8342" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="software section-shell" id="software" aria-labelledby="software-title">
+            <div class="software-heading reveal">
+                <p class="project-count">08 projects</p>
+                <h2 id="software-title"><span class="title-word" data-split-word>Software</span><span class="accent">.</span></h2>
+                <p class="section-description">From reasoning agents to robots that know where they are.</p>
+            </div>
+
+            <div class="domain-grid">
+                <section class="domain-row" aria-labelledby="domain-ai">
+                    <h3 class="domain-title reveal" id="domain-ai">AI</h3>
+                    <div class="project-grid">
+                        <a class="project reveal" href="https://github.com/CODERTG2/LegalAI" target="_blank" rel="noopener noreferrer">
+                            <h4>Veritas <span class="project-arrow" aria-hidden="true">↗</span></h4>
+                            <p>Civic &amp; legal hybrid RAG engine with MCP and double-verification guardrails.</p>
+                            <span class="project-action">View project <span aria-hidden="true">↗</span></span>
+                        </a>
+                        <a class="project reveal" href="https://github.com/CODERTG2/group-07" target="_blank" rel="noopener noreferrer">
+                            <h4>ReAct Agent Harness <span class="project-arrow" aria-hidden="true">↗</span></h4>
+                            <p>Modular Rust harness for local LLMs running a sandboxed Reason–Act–Observe loop.</p>
+                            <span class="project-action">View project <span aria-hidden="true">↗</span></span>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="domain-row" aria-labelledby="domain-robotics">
+                    <h3 class="domain-title reveal" id="domain-robotics">Robotics</h3>
+                    <div class="project-grid">
+                        <a class="project reveal" href="https://github.com/Chicago-Robotics-Alliance/2025_CRA_Commons" target="_blank" rel="noopener noreferrer">
+                            <h4>Robot Vision Localization <span class="project-arrow" aria-hidden="true">↗</span></h4>
+                            <p>PhotonVision &amp; Limelight AprilTag localization fused with swerve odometry for FRC.</p>
+                            <span class="project-action">View project <span aria-hidden="true">↗</span></span>
+                        </a>
+                        <a class="project reveal" href="https://github.com/CODERTG2/AutoCAM" target="_blank" rel="noopener noreferrer">
+                            <h4>AutoCAM <span class="project-arrow" aria-hidden="true">↗</span></h4>
+                            <p>Fusion 360 Python script automating CNC milling setup, boring, and 2D contour toolpaths.</p>
+                            <span class="project-action">View project <span aria-hidden="true">↗</span></span>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="domain-row" aria-labelledby="domain-full-stack">
+                    <h3 class="domain-title reveal" id="domain-full-stack">Full-Stack</h3>
+                    <div class="project-grid">
+                        <a class="project reveal" href="https://dormdropouts.com" target="_blank" rel="noopener noreferrer">
+                            <h4>DormDropouts <span class="project-arrow" aria-hidden="true">↗</span></h4>
+                            <p>UIUC apartment search platform with interactive Leaflet map clustering and floor-plan filters.</p>
+                            <span class="project-action">View project <span aria-hidden="true">↗</span></span>
+                        </a>
+                        <a class="project reveal" href="https://github.com/NCP-Stampede/northside-app" target="_blank" rel="noopener noreferrer">
+                            <h4>Stampede <span class="project-arrow" aria-hidden="true">↗</span></h4>
+                            <p>Play Store Flutter app and Flask/MongoDB scraper centralizing school updates from 15+ sources.</p>
+                            <span class="project-action">View project <span aria-hidden="true">↗</span></span>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="domain-row" aria-labelledby="domain-embedded">
+                    <h3 class="domain-title reveal" id="domain-embedded">Embedded</h3>
+                    <div class="project-grid project-grid-single">
+                        <a class="project reveal" href="https://github.com/CODERTG2/cs4il-os" target="_blank" rel="noopener noreferrer">
+                            <h4>CS4IL OS <span class="project-arrow" aria-hidden="true">↗</span></h4>
+                            <p>C++ FreeRTOS OS for ESP32-S3 badges with e-paper display, Lua runtime, and voice AI.</p>
+                            <span class="project-action">View project <span aria-hidden="true">↗</span></span>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="domain-row" aria-labelledby="domain-physics">
+                    <h3 class="domain-title reveal" id="domain-physics">Physics</h3>
+                    <div class="project-grid project-grid-single">
+                        <a class="project reveal" href="https://github.com/CODERTG2/fuel-projectile" target="_blank" rel="noopener noreferrer">
+                            <h4>Fuel Projectile Simulation <span class="project-arrow" aria-hidden="true">↗</span></h4>
+                            <p>2nd-order ODE aerodynamics model integrated into FRC vision (+10% shooting accuracy).</p>
+                            <span class="project-action">View project <span aria-hidden="true">↗</span></span>
+                        </a>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <section class="hardware section-shell" id="hardware" aria-labelledby="hardware-title">
+            <div class="hardware-heading reveal"><p class="project-count">06 projects</p><h2 id="hardware-title"><span class="title-word" data-split-word>Hardware</span><span class="accent">.</span></h2><p class="section-description">Beyond the screen. Into the real world.</p></div>
+            <div class="hardware-grid">
+                <div class="hardware-group">
+                    <div class="hardware-group-heading reveal"><h3>Electronics</h3></div>
+                    <article class="hardware-project reveal"><h4>Wireless Printer Bridge</h4><p>Converted a wired printer into a Bluetooth wireless printer using a Raspberry Pi Zero 2 W.</p></article>
+                    <article class="hardware-project reveal"><h4>Robot Wiring</h4><p>CAN and PWM wiring harnesses, power distribution, and electrical subsystem integration.</p></article>
+                    <article class="hardware-project reveal"><h4>SmartWash</h4><p>Simple Raspberry Pi GPIO servo latch wiring for automated dorm laundry locking.</p></article>
+                </div>
+                <div class="hardware-group">
+                    <div class="hardware-group-heading reveal"><h3>CAD &amp; CAM</h3></div>
+                    <article class="hardware-project reveal"><h4>Robot Subsystems &amp; Assembly</h4><p>Designed mechanical subsystems and full robot assemblies in Autodesk Fusion 360.</p></article>
+                    <article class="hardware-project reveal"><h4>CNC Milling</h4><p>Cut custom polycarbonate and aluminum parts on a CNC mill.</p></article>
+                    <article class="hardware-project reveal"><h4>3D Printing</h4><p>Rapid prototyping and custom functional parts across Prusa, Bambu Lab, Creality K1C, and SPARKX i7 printers.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <footer class="contact section-shell" id="contact" aria-labelledby="contact-title">
+            <div class="contact-person reveal"><img src="pfp.png" alt="Tanmay Garg" width="64" height="64" loading="lazy"><p>Tanmay Garg<span>B.S. in CS + Physics · UIUC</span></p></div>
+            <h2 id="contact-title" class="reveal"><span class="contact-line"><span>Have an idea<span class="accent">?</span></span></span><span class="contact-line"><span>Let’s build it<span class="accent">.</span></span></span></h2>
+            <a class="contact-email reveal" href="mailto:garg27tanmay@gmail.com">garg27tanmay@gmail.com <span aria-hidden="true">↗</span></a>
+            <div class="footer-bottom"><span>AI. Software. Electronics. Robotics.</span><div class="social-links"><a href="https://github.com/codertg2" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/tanmay-garg-5305a8342" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div></div>
+        </footer>
+    </main>
+</body>
+</html>
