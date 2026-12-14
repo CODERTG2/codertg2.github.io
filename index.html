@@ -132,7 +132,7 @@
             transition: background-color 0.15s ease, opacity 0.15s ease;
         }
 
-        .section-tab + .section-tab {
+        .section-tab+.section-tab {
             border-left: 1px solid var(--border);
         }
 
@@ -225,12 +225,23 @@
         }
 
         @media (max-width: 480px) {
-            .coolify-button { gap: 8px; padding: 7px 10px; font-size: 0.75rem; }
+            .coolify-button {
+                gap: 8px;
+                padding: 7px 10px;
+                font-size: 0.75rem;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .coolify-button, .section-tab { transition: none; }
-            .coolify-button:hover { transform: none; }
+
+            .coolify-button,
+            .section-tab {
+                transition: none;
+            }
+
+            .coolify-button:hover {
+                transform: none;
+            }
         }
     </style>
 </head>
@@ -242,7 +253,8 @@
             <a class="coolify-button" href="cool.html" data-view-switch>Coolify <span aria-hidden="true">↗</span></a>
             <img class="pfp" src="pfp.png" alt="Tanmay Garg">
             <h1>Tanmay Garg</h1>
-            <p class="tagline"><span>B.S. in CS + Physics · UIUC</span><span class="profile-focus">Freelancing in AI, software, electronics &amp; robotics.</span></p>
+            <p class="tagline"><span>B.S. in CS + Physics · UIUC</span><span class="profile-focus">Freelancing in AI,
+                    software, electronics &amp; robotics.</span></p>
             <nav class="links" aria-label="Profile links">
                 <a href="mailto:garg27tanmay@gmail.com">Email</a>
                 <a href="https://github.com/codertg2" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -256,8 +268,8 @@
         <nav class="section-tabs" aria-label="Project categories" role="tablist">
             <a href="#software" class="section-tab is-active" role="tab" aria-selected="true"
                 aria-controls="panel-software" id="tab-software" data-tab="software">Software</a>
-            <a href="#hardware" class="section-tab" role="tab" aria-selected="false"
-                aria-controls="panel-hardware" id="tab-hardware" data-tab="hardware">Hardware</a>
+            <a href="#hardware" class="section-tab" role="tab" aria-selected="false" aria-controls="panel-hardware"
+                id="tab-hardware" data-tab="hardware">Hardware</a>
         </nav>
 
         <hr class="divider-bottom">
@@ -266,7 +278,7 @@
             <table>
                 <thead>
                     <tr>
-                        <th scope="col" class="domain-cell">Domain</th>
+                        <th scope="col" class="domain-cell">Skill</th>
                         <th scope="col">Project</th>
                     </tr>
                 </thead>
@@ -324,7 +336,7 @@
             <table>
                 <thead>
                     <tr>
-                        <th scope="col" class="domain-cell">Domain</th>
+                        <th scope="col" class="domain-cell">Skill</th>
                         <th scope="col">Project</th>
                     </tr>
                 </thead>
@@ -348,7 +360,8 @@
                             full robot assemblies in Autodesk Fusion 360.</td>
                     </tr>
                     <tr>
-                        <td class="project-cell">CNC Milling - Cut custom polycarbonate and aluminum parts on a CNC mill.
+                        <td class="project-cell">CNC Milling - Cut custom polycarbonate and aluminum parts on a CNC
+                            mill.
                         </td>
                     </tr>
                     <tr>

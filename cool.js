@@ -3,6 +3,100 @@
 
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
     const reveals = document.querySelectorAll('.reveal');
+    let activeTypeMorph = null;
+
+    function setupAnchorTransitions(onFrame) {
+        const root = document.documentElement;
+        const scrollKeys = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ']);
+        let scrollFrame = null;
+        let expectedY = null;
+
+        // Gentle start with zero click lag and a long, cushioned settle matching --ease.
+        const ease = (t) => 0.5 - 0.5 * Math.cos(Math.PI * Math.pow(t, 0.85));
+
+        function cancelScroll() {
+            if (scrollFrame !== null) cancelAnimationFrame(scrollFrame);
+            scrollFrame = null;
+            expectedY = null;
+            root.style.scrollBehavior = '';
+            window.removeEventListener('wheel', cancelScroll);
+            window.removeEventListener('touchstart', cancelScroll);
+            window.removeEventListener('keydown', onKeyInterrupt);
+        }
+
+        function onKeyInterrupt(event) {
+            if (scrollKeys.has(event.key)) cancelScroll();
+        }
+
+        function getTargetY(target) {
+            const scrollPadding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+            const maxScroll = Math.max(0, root.scrollHeight - window.innerHeight);
+            const rawY = window.scrollY + target.getBoundingClientRect().top - scrollPadding;
+            return Math.max(0, Math.min(maxScroll, rawY));
+        }
+
+        function scrollToTarget(target, hash) {
+            cancelScroll();
+            const startY = window.scrollY;
+            const initialTargetY = getTargetY(target);
+            const distance = Math.abs(initialTargetY - startY);
+            if (distance < 2) return;
+
+            // Pace anchor transitions so the hero-to-software type morph stays readable.
+            const duration = Math.min(2200, Math.max(550, Math.round(350 + Math.sqrt(distance) * 40)));
+            const startTime = performance.now();
+
+            try {
+                if (window.location.hash !== hash) history.pushState(null, '', hash);
+            } catch { /* Ignore restricted history updates when opened as local files. */ }
+
+            // Override CSS scroll-behavior: smooth while stepping so frames never lag or fight.
+            root.style.scrollBehavior = 'auto';
+            window.addEventListener('wheel', cancelScroll, { passive: true });
+            window.addEventListener('touchstart', cancelScroll, { passive: true });
+            window.addEventListener('keydown', onKeyInterrupt);
+
+            function step(now) {
+                if (expectedY !== null && Math.abs(window.scrollY - expectedY) > 6) {
+                    cancelScroll();
+                    return;
+                }
+                const targetY = getTargetY(target);
+                const t = Math.min(1, Math.max(0, (now - startTime) / duration));
+                const nextY = startY + (targetY - startY) * ease(t);
+                expectedY = nextY;
+                window.scrollTo(0, nextY);
+                onFrame();
+                if (t < 1) {
+                    scrollFrame = requestAnimationFrame(step);
+                } else {
+                    cancelScroll();
+                }
+            }
+
+            scrollFrame = requestAnimationFrame(step);
+        }
+
+        document.addEventListener('click', (event) => {
+            const link = event.target.closest?.('a[href^="#"]');
+            if (!link || link.classList.contains('skip-link') || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || motionPreference.matches) return;
+
+            const hash = link.getAttribute('href');
+            if (!hash || hash === '#') return;
+            const target = document.getElementById(hash.slice(1));
+            if (!target) return;
+
+            event.preventDefault();
+            scrollToTarget(target, hash);
+        });
+
+        motionPreference.addEventListener('change', () => {
+            if (motionPreference.matches) cancelScroll();
+        });
+        window.addEventListener('pagehide', cancelScroll);
+    }
+
+    setupAnchorTransitions(() => activeTypeMorph?.draw());
 
     // Keep one accessible heading while revealing the visual letters in sequence.
     document.querySelectorAll('[data-split-word]').forEach((word) => {
@@ -68,6 +162,7 @@
         let lastProgress = -1;
         let viewportWidth = 0;
         let viewportHeight = 0;
+        let scrollPadding = 0;
         const clamp = (value) => Math.max(0, Math.min(1, value));
         const smooth = (from, to, value) => {
             const p = clamp((value - from) / (to - from));
@@ -127,6 +222,7 @@
             root.classList.add('type-morph-ready');
             viewportWidth = document.documentElement.clientWidth;
             viewportHeight = window.innerHeight;
+            scrollPadding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
             const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
             overlay.width = Math.round(viewportWidth * ratio);
             overlay.height = Math.round(viewportHeight * ratio);
@@ -153,7 +249,9 @@
         function draw() {
             if (motionPreference.matches || !particles.length) return;
             const bounds = scene.getBoundingClientRect();
-            const progress = clamp(-bounds.top / bounds.height);
+            // Finish the morph right where #software lands under scroll-padding-top.
+            const travel = Math.max(1, bounds.height - scrollPadding);
+            const progress = clamp(-bounds.top / travel);
             if (progress === lastProgress) return;
             lastProgress = progress;
             root.style.setProperty('--type-source-opacity', 1 - smooth(.025, .16, progress));
@@ -190,6 +288,7 @@
     }
 
     const typeMorph = createTypeMorph();
+    activeTypeMorph = typeMorph;
 
     const hero = document.querySelector('.hero-stage');
     const pointer = { x: 0, y: 0 };
